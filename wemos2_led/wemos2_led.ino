@@ -15,11 +15,11 @@ const int ledPin = LED_BUILTIN;
 String htmlSayfasi(String durum) {
   String sayfa = "<!DOCTYPE html><html><head><meta charset='UTF-8'>";
   sayfa += "<meta name='viewport' content='width=device-width, initial-scale=1.0'>";
-  sayfa += "<title>Wemos D1 Mini Kontrol</title>";
+  sayfa += "<title>Havva'nın Wemos D1 Mini Kontrol Çalışması</title>";
   sayfa += "<style>body{font-family:sans-serif; text-align:center; margin-top:50px;}";
-  //sayfa += ".buton{display:inline-block; padding:15px 30px; font-size:20px; color:white; text-decoration:none; border-radius:8px; margin:10px;}";
+  sayfa += ".buton{display:inline-block; padding:15px 30px; font-size:20px; color:white; text-decoration:none; border-radius:8px; margin:10px;}";
   sayfa += ".ac{background-color:#28a745;} .kapat{background-color:#dc3545;}</style></head><body>";
-  sayfa += "<h1>Wemos D1 Mini LED Kontrolü</h1>";
+  sayfa += "<h1>Havva'nın Wemos D1 Mini Kontrol Çalışması</h1>";
   sayfa += "<p>Şu anki LED Durumu: <b>" + durum + "</b></p>";
   sayfa += "<a href='/ac' class='buton ac'>LED'i YAK</a>";
   sayfa += "<a href='/kapat' class='buton kapat'>LED'i SÖNDÜR</a>";
@@ -29,20 +29,20 @@ String htmlSayfasi(String durum) {
 
 // Ana sayfaya (/) girildiğinde çalışacak fonksiyon
 void anaSayfa() {
-  String durum = (digitalRead(ledPin) == LOW) ? "AÇIK" : "KAPALI";
+  String durum = (digitalRead(ledPin) == LOW) ? "AÇIK ": "KAPALI";
   server.send(200, "text/html", htmlSayfasi(durum));
 }
 
 // /ac adresine gidildiğinde çalışacak fonksiyon
 void ledAc() {
   digitalWrite(ledPin, LOW); // Dahili LED LOW ile yanar
-  server.send(200, "text/html", htmlSayfasi("AÇIK"));
+  server.send(200, "text/html", htmlSayfasi("<font color='green'>AÇIK</font>"));
 }
 
 // /kapat adresine gidildiğinde çalışacak fonksiyon
 void ledKapat() {
   digitalWrite(ledPin, HIGH); // Dahili LED HIGH ile söner
-  server.send(200, "text/html", htmlSayfasi("KAPALI"));
+  server.send(200, "text/html", htmlSayfasi("<font color='red'>KAPALI</font>"));
 }
 
 void setup() {
