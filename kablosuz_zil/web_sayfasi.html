@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Kablosuz Zil</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eeeeee;
+            text-align: center;
+            padding: 30px 10px;
+        }
+
+        h1 {
+            color: #222222;
+        }
+
+        #zil {
+            width: 250px;
+            margin: 40px auto;
+            padding: 30px 10px;
+            background: black;
+            color: white;
+            border-radius: 15px;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        #durum {
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🔔 Kablosuz Kapı Zili</h1>
+
+    <div id="zil">ZİL BEKLEMEDE</div>
+
+    <p id="durum">Buton bekleniyor...</p>
+
+    <script>
+
+        async function durumKontrol() {
+
+            try {
+
+                const cevap = await fetch(
+                    "/durum?t=" + Date.now()
+                );
+
+                const veri = await cevap.json();
+
+                const zil = document.getElementById("zil");
+                const durum = document.getElementById("durum");
+
+                if (veri.pressed) {
+
+                    zil.style.backgroundColor = "green";
+                    zil.innerHTML = "ZİL ÇALIYOR";
+
+                    durum.innerHTML = "Butona basıldı!";
+
+                } else {
+
+                    zil.style.backgroundColor = "black";
+                    zil.innerHTML = "ZİL BEKLEMEDE";
+
+                    durum.innerHTML = "Buton bırakıldı.";
+
+                }
+
+            } catch (hata) {
+
+                document.getElementById("durum").innerHTML =
+                    "Bağlantı hatası!";
+
+            }
+
+        }
+
+        setInterval(durumKontrol, 150);
+
+        durumKontrol();
+
+    </script>
+
+</body>
+</html>
